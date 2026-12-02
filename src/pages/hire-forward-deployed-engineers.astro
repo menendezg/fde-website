@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EngineerProfiles from '../components/EngineerProfiles.astro';
+import FAQSection from '../components/FAQSection.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { siteConfig } from '../data/siteConfig';
+import {
+  buildServicePageSchema,
+  buildBreadcrumbSchema,
+  buildFAQSchema,
+} from '../utils/schema';
+
+const hiringFaqs = [
+  {
+    question: 'Can we hire one Forward Deployed Engineer or both of you together?',
+    answer:
+      'Both options work. For contract Forward Deployed Engineer roles inside startups or enterprise AI teams, you can engage either one of us individually or bring both of us in as a synchronized two-engineer deployment pod.',
+  },
+  {
+    question: 'How does your skillset match standard Forward Deployed Software Engineer (FDSE) job descriptions?',
+    answer:
+      'Every core FDSE competency is our daily bread: sitting directly with technical and non-technical stakeholders, scoping ambiguous problems, writing full-stack TypeScript and Python, integrating LLMs/APIs/databases, owning cloud deployment, and iterating fast on live feedback.',
+  },
+  {
+    question: 'Do you take on part-time side projects and evening/weekend sprints?',
+    answer:
+      'Yes—we actively look for focused side hustles and 1-to-4-week sprints where a small, senior Deploy Engineer duo can build an AI workflow, automation engine, or custom web app that immediately saves hours or unlocks revenue.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: 'Hire Forward Deployed Engineers (Contract, Fractional & Sprint)',
+    serviceType: 'Forward Deployed Software & AI Engineering',
+    description:
+      'Hire experienced Forward Deployed Engineers (Deploy Engineers) for contract roles, fractional engagements, and custom AI, automation, and software sprints.',
+    path: '/hire-forward-deployed-engineers',
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Hire Forward Deployed Engineers', path: '/hire-forward-deployed-engineers' },
+  ]),
+  buildFAQSchema(hiringFaqs),
+];
+---
+
+<BaseLayout
+  title="Hire Forward Deployed Engineers | Contract, Fractional & AI Sprints"
+  description="Looking for Forward Deployed Engineers (Deploy Engineers)? Hire a senior 2-engineer team for contract FDE roles, customer-facing integrations, AI agents, and workflow automation projects."
+  canonicalPath="/hire-forward-deployed-engineers"
+  keywords={[
+    'Hire Forward Deployed Engineer',
+    'Forward Deployed Software Engineer contract',
+    'Deploy Engineers for hire',
+    'Fractional Forward Deployed AI Engineer',
+    'Customer-facing AI Engineer',
+    'Embedded Deploy Engineer',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Hire Forward Deployed Engineers</span>
+      </nav>
+
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Hire Senior <span class="text-emerald-400">Forward Deployed Engineers</span> Who Ship in the Field
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        Searching for <strong class="text-white">Forward Deployed Engineers</strong> or <strong class="text-white">Deploy Engineers</strong> who can jump straight into messy customer environments, connect real-world data, and ship production AI, automations, and full-stack software? We are two battle-tested engineers ready for contract FDE roles, fractional retainers, and high-ROI side projects.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="#contact"
+          class="rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+        >
+          Discuss a Role or Project →
+        </a>
+        <a
+          href="#fde-checklist"
+          class="rounded-lg border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-100 transition hover:border-zinc-500"
+        >
+          See Our FDE Job-Description Match
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Description Match Matrix -->
+  <section id="fde-checklist" class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        Built for the FDE Mandate
+      </span>
+      <h2 class="mt-2 text-3xl font-bold text-white">
+        Every Requirement in a Forward Deployed Engineer Job Description—Covered
+      </h2>
+      <p class="mt-3 text-base text-zinc-300">
+        Whether you call the role <em>Forward Deployed Software Engineer (FDSE)</em>, <em>Forward Deployed AI Engineer</em>, <em>Solutions Deployment Engineer</em>, or <em>Embedded Product Engineer</em>, here is how we operate from week one:
+      </p>
+
+      <div class="mt-10 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+        <div class="grid divide-y divide-zinc-800">
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Stakeholder &amp; Customer Discovery
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Comfortable leading technical calls with C-suite buyers, operations managers, and enterprise IT teams—translating vague business pain into concrete architecture and shipped milestones.
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Rapid Prototyping → Hardened Production
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Ship a live working workflow in days to prove value, then harden with TypeScript/Python types, retries, observability, auth, and automated tests.
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Applied AI, Agents &amp; Evaluations
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Deep hands-on delivery with OpenAI, Anthropic, Gemini, tool-calling agents, structured outputs, vector/hybrid RAG, and domain-specific accuracy evals. <a href="/services/ai-deploy-engineers" class="text-emerald-400 underline">Explore AI Deploy Engineering →</a>
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Enterprise Data, APIs &amp; Automations
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Connecting CRMs, ERPs, SQL warehouses, webhooks, SFTP feeds, and background queues so systems run autonomously without human copy-pasting. <a href="/services/automation-engineers" class="text-emerald-400 underline">Explore Automation Engineering →</a>
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Full-Stack Custom UIs &amp; Internal Apps
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Clean React / Next.js interfaces, operator review queues, admin dashboards, and customer-facing apps that teams actually enjoy using. <a href="/services/custom-apps" class="text-emerald-400 underline">Explore Custom App Deployment →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EngineerProfiles />
+
+  <FAQSection
+    title="Hiring Deploy Engineers — Common Questions"
+    subtitle="Answers for technical recruiters, founders, and VP Engineering leaders."
+    faqs={hiringFaqs}
+  />
+
+  <ContactCTA
+    heading="Hiring Contract Forward Deployed Engineers or Scoping a Side Project?"
+    subheading="Send over your job description, customer integration backlog, or automation idea. We'll tell you straight away how we can deploy and help."
+  />
+</BaseLayout>

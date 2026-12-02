@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import { siteConfig } from '../../data/siteConfig';
+import { buildServicePageSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../utils/schema';
+
+const service = siteConfig.services[2];
+
+const appFaqs = [
+  {
+    question: 'How fast can two Forward Deployed Engineers ship a custom web app or internal portal?',
+    answer:
+      'Most internal tools, operator dashboards, and focused MVPs reach a live usable release in 2 to 4 weeks. Because we work as a tight two-person full-stack duo, database design, API routes, UI, and deployment happen in parallel with zero handoff lag.',
+  },
+  {
+    question: 'Can our internal engineers maintain the app after you deploy it?',
+    answer:
+      '100%. We build with clean, mainstream TypeScript, React/Next.js, Python, and PostgreSQL—documented with architecture notes, environment setup, and CI/CD pipelines inside your GitHub.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: 'Rapid Custom Apps, Portals & Internal Tool Deployment',
+    serviceType: 'Full-Stack Custom Application Engineering',
+    description: service.shortDescription,
+    path: service.href,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Custom Apps & Internal Tools', path: service.href },
+  ]),
+  buildFAQSchema(appFaqs),
+];
+---
+
+<BaseLayout
+  title="Custom App & Internal Tool Deploy Engineers | Rapid Full-Stack Delivery"
+  description="Hire a two-person team of Senior Forward Deployed Engineers to build and deploy custom internal tools, client portals, operational dashboards, and AI-native web apps."
+  canonicalPath={service.href}
+  keywords={service.keywords}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Custom Apps &amp; Internal Tools</span>
+      </nav>
+
+      <span class="mt-6 inline-block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        {service.badge}
+      </span>
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Rapid <span class="text-emerald-400">Custom Apps &amp; Internal Tools</span> Shipped by Deploy Engineers
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        Off-the-shelf software rarely fits your competitive edge. We embed as your two-person <strong class="text-white">Forward Deployed product squad</strong>—building fast, maintainable web applications, operator consoles, and AI-powered SaaS MVPs from zero to production.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        Full-Stack Applications We Build &amp; Deploy
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {service.deliverables.map((item, i) => (
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <span class="font-mono text-xs text-emerald-400">BUILD 0{i + 1}</span>
+            <p class="mt-2 text-base font-medium text-zinc-100">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
+        Looking for embedded contract engineers rather than a standalone build? Read how teams <a href="/hire-forward-deployed-engineers" class="font-semibold text-emerald-400 underline">hire us as Contract Forward Deployed Engineers</a>.
+      </div>
+    </div>
+  </section>
+
+  <FAQSection
+    title="Custom App & MVP Deployment FAQ"
+    subtitle="Clean architecture, fast turnarounds, and full code ownership."
+    faqs={appFaqs}
+  />
+
+  <ContactCTA
+    heading="Need an Internal Tool, Client Portal, or AI App Shipped Fast?"
+    subheading="Share your idea or operational bottleneck—we'll map the simplest production architecture and ship it."
+  />
+</BaseLayout>

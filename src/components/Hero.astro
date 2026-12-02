@@ -1,0 +1,126 @@
+---
+import { getSiteData, type Locale } from '../i18n/utils';
+
+export interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const data = getSiteData(lang);
+const hireHref =
+  lang === 'es'
+    ? '/es/hire-forward-deployed-engineers'
+    : '/hire-forward-deployed-engineers';
+---
+
+<section class="relative overflow-hidden border-b border-zinc-800/80 bg-grid-pattern pt-16 pb-20 sm:pt-24 sm:pb-28">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 left-1/2 -z-10 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"
+  ></div>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      {data.availabilityBadge}
+    </div>
+
+    {lang === 'es' ? (
+      <>
+        <h1 class="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          Dos <span class="text-emerald-400">Forward Deployed Engineers</span> Senior Listos para Integrarse y Desplegar.
+        </h1>
+
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
+          Somos dos amigos y <strong class="font-semibold text-white">Deploy Engineers</strong> con amplia experiencia buscando contratos, roles fraccionales y side projects donde <strong class="font-semibold text-white">agentes de IA, automatizaciones de procesos y apps a medida</strong> resuelvan problemas reales. Sin intermediarios de agencia: trabajas directo con los ingenieros que escriben y despliegan el código.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400"
+          >
+            Cuéntanos tu Proyecto o Rol FDE →
+          </a>
+          <a
+            href={hireHref}
+            class="inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900/80 px-6 py-3.5 text-sm font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800"
+          >
+            Ver Perfil de Deploy Engineers
+          </a>
+        </div>
+
+        <dl class="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-zinc-800/90 bg-zinc-950/80 p-5 sm:grid-cols-4 sm:p-6">
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Estructura</dt>
+            <dd class="mt-1 text-lg font-bold text-white sm:text-xl">2 FDEs Senior</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">Sin juniors ni gestores</p>
+          </div>
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Primer Despliegue</dt>
+            <dd class="mt-1 text-lg font-bold text-emerald-400 sm:text-xl">5 – 10 Días</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">Conectado a datos reales</p>
+          </div>
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Especialidad</dt>
+            <dd class="mt-1 text-lg font-bold text-white sm:text-xl">IA · Ops · Apps</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">LLMs, APIs, Webhooks, Full-Stack</p>
+          </div>
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Modalidad</dt>
+            <dd class="mt-1 text-lg font-bold text-white sm:text-xl">Sprints y Roles</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">Side hustles, retainers, contratos</p>
+          </div>
+        </dl>
+      </>
+    ) : (
+      <>
+        <h1 class="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          Two Senior <span class="text-emerald-400">Forward Deployed Engineers</span> Ready to Embed &amp; Ship.
+        </h1>
+
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
+          We are two experienced <strong class="font-semibold text-white">Deploy Engineers</strong> looking for high-impact contracts, fractional roles, and side projects where <strong class="font-semibold text-white">AI agents, workflow automations, and custom apps</strong> eliminate real operational bottlenecks. No agency middlemen—you work directly with the engineers writing and deploying the code.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400"
+          >
+            Pitch a Side Project or FDE Role →
+          </a>
+          <a
+            href={hireHref}
+            class="inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900/80 px-6 py-3.5 text-sm font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800"
+          >
+            Read Our Deploy Engineer Profile
+          </a>
+        </div>
+
+        <dl class="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-zinc-800/90 bg-zinc-950/80 p-5 sm:grid-cols-4 sm:p-6">
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Team Structure</dt>
+            <dd class="mt-1 text-lg font-bold text-white sm:text-xl">2 Senior FDEs</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">Zero juniors or PM bloat</p>
+          </div>
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">First Production Ship</dt>
+            <dd class="mt-1 text-lg font-bold text-emerald-400 sm:text-xl">5 – 10 Days</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">Against live systems &amp; data</p>
+          </div>
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Core Domains</dt>
+            <dd class="mt-1 text-lg font-bold text-white sm:text-xl">AI · Ops · Apps</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">LLMs, APIs, Webhooks, Full-Stack</p>
+          </div>
+          <div>
+            <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Engagement Fit</dt>
+            <dd class="mt-1 text-lg font-bold text-white sm:text-xl">Sprints &amp; Roles</dd>
+            <p class="mt-0.5 text-xs text-zinc-500">Side hustles, retainers, contracts</p>
+          </div>
+        </dl>
+      </>
+    )}
+  </div>
+</section>

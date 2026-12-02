@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContactCTA from '../../../components/ContactCTA.astro';
+import FAQSection from '../../../components/FAQSection.astro';
+import { siteConfigEs } from '../../../data/siteConfigEs';
+import { buildServicePageSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../../utils/schema';
+
+const service = siteConfigEs.services[1];
+
+const autoFaqsEs = [
+  {
+    question: '¿Usan herramientas como n8n/Make o escriben código propio en Python/TypeScript?',
+    answer:
+      'Elegimos lo mejor para tu operación. Como Deploy Engineers solemos diseñar arquitecturas híbridas: orquestadores visuales como n8n cuando el equipo de negocio quiere visibilidad, respaldados por microservicios en Python/TypeScript, colas y bases SQL cuando el volumen, la lógica o la confiabilidad lo exigen.',
+  },
+  {
+    question: '¿Pueden automatizar sistemas legacy que no tienen APIs modernas?',
+    answer:
+      'Sí. Integramos habitualmente servidores SFTP, lectura estructurada de correos y PDFs, webhooks intermedios, réplicas SQL y flujos autenticados con lógica completa de reintentos y alertas.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: service.title,
+    serviceType: 'Business Process & Workflow Automation Engineering',
+    description: service.shortDescription,
+    path: service.href,
+    lang: 'es',
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/es' },
+    { name: 'Deploy Engineers de Automatización', path: service.href },
+  ]),
+  buildFAQSchema(autoFaqsEs, 'es'),
+];
+---
+
+<BaseLayout
+  lang="es"
+  title="Deploy Engineers de Automatización | Elimina Procesos Manuales"
+  description="Contrata Forward Deployed Engineers expertos en automatización para conectar CRMs, ERPs, Slack, bases de datos y pipelines de IA sin tareas manuales repetitivas."
+  canonicalPath={service.href}
+  keywords={service.keywords}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/es" class="hover:text-emerald-400">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Deploy Engineers de Automatización</span>
+      </nav>
+
+      <span class="mt-6 inline-block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        {service.badge}
+      </span>
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <span class="text-emerald-400">Deploy Engineers</span> para Automatización de Flujos y Operaciones
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        Si tu equipo pierde horas copiando datos entre hojas de cálculo, PDFs, Slack, el CRM y facturación, no necesitas otra suscripción SaaS: necesitas <strong class="text-white">Forward Deployed Engineers</strong> que mapeen tu flujo exacto y lo automaticen de punta a punta.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        Sistemas de Automatización que Diseñamos y Desplegamos
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {service.deliverables.map((item, i) => (
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <span class="font-mono text-xs text-emerald-400">SISTEMA 0{i + 1}</span>
+            <p class="mt-2 text-base font-medium text-zinc-100">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
+        ¿Tus flujos incluyen correos abiertos, contratos en PDF o tickets complejos? Combina nuestras automatizaciones con <a href="/es/services/ai-deploy-engineers" class="font-semibold text-emerald-400 underline">Extracción y Agentes de IA Forward Deployed</a>.
+      </div>
+    </div>
+  </section>
+
+  <FAQSection
+    lang="es"
+    title="Preguntas Frecuentes sobre Automatización de Procesos"
+    subtitle="Cómo construimos automatizaciones observables, mantenibles y tolerantes a fallos."
+    faqs={autoFaqsEs}
+  />
+
+  <ContactCTA
+    lang="es"
+    heading="¿Tienes un Proceso Repetitivo Consumiendo Horas de tu Equipo?"
+    subheading="Muéstranos el cuello de botella en 15 minutos y desplegaremos un pipeline automatizado en días."
+  />
+</BaseLayout>

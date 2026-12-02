@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import { siteConfig } from '../../data/siteConfig';
+import { buildServicePageSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../utils/schema';
+
+const service = siteConfig.services[0];
+
+const aiFaqs = [
+  {
+    question: 'What does a Forward Deployed AI Engineer actually build?',
+    answer:
+      'Unlike research engineers training foundation models, a Forward Deployed AI Engineer embeds into your business workflows to wire LLMs, RAG pipelines, document extractors, and tool-calling agents into your live databases, Slack, CRM, and internal software—complete with guardrails and accuracy evals.',
+  },
+  {
+    question: 'How do you prevent hallucinations in production AI workflows?',
+    answer:
+      'We enforce strict JSON schemas, retrieval citations, deterministic validation rules, confidence thresholds, and human-in-the-loop review queues for edge cases—plus automated evaluation datasets based on your real historical records.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: 'Forward Deployed AI & Agent Engineering',
+    serviceType: 'Forward Deployed AI Engineering',
+    description: service.shortDescription,
+    path: service.href,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Forward Deployed AI Engineers', path: service.href },
+  ]),
+  buildFAQSchema(aiFaqs),
+];
+---
+
+<BaseLayout
+  title="Forward Deployed AI Engineers | Production Agents, RAG & LLM Workflows"
+  description="Hire senior Forward Deployed AI Engineers to architect and ship reliable LLM pipelines, RAG search, document extraction, and autonomous AI agents wired into your business."
+  canonicalPath={service.href}
+  keywords={service.keywords}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Forward Deployed AI Engineers</span>
+      </nav>
+
+      <span class="mt-6 inline-block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        {service.badge}
+      </span>
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Forward Deployed <span class="text-emerald-400">AI Engineers</span> for Production Agents &amp; LLM Apps
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        Most AI prototypes die in a notebook because nobody wires them into messy company data, permissions, and edge cases. As embedded <strong class="text-white">Forward Deployed AI Engineers</strong>, we turn high-value operational bottlenecks into reliable, measured production AI systems.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        What We Ship as Embedded AI Deploy Engineers
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {service.deliverables.map((item, i) => (
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <span class="font-mono text-xs text-emerald-400">DELIVERABLE 0{i + 1}</span>
+            <p class="mt-2 text-base font-medium text-zinc-100">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
+        Need broader system glue or a custom web interface around your AI pipeline? Pair this with our <a href="/services/automation-engineers" class="font-semibold text-emerald-400 underline">Workflow Automation Engineering</a> and <a href="/services/custom-apps" class="font-semibold text-emerald-400 underline">Custom App Deployment</a> capabilities.
+      </div>
+    </div>
+  </section>
+
+  <FAQSection
+    title="Forward Deployed AI Engineering FAQ"
+    subtitle="How we scope, evaluate, and ship AI systems that survive real users."
+    faqs={aiFaqs}
+  />
+
+  <ContactCTA
+    heading="Ready to Deploy Production AI With Two Senior FDEs?"
+    subheading="Tell us the manual workflow, unstructured data problem, or AI product feature you want live in production."
+  />
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { buildBreadcrumbSchema } from '../../utils/schema';
+
+const posts = (await getCollection('playbooks')).sort(
+  (a, b) =>
+    new Date(b.data.publishedDate).getTime() -
+    new Date(a.data.publishedDate).getTime()
+);
+
+const jsonLd = buildBreadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Forward Deployed Engineering Playbooks', path: '/playbooks' },
+]);
+---
+
+<BaseLayout
+  title="Forward Deployed Engineering Playbooks | AI, Automations & Role Guides"
+  description="Field notes and technical playbooks from two Senior Forward Deployed Engineers covering FDE hiring, production AI agents, workflow automations, and rapid software delivery."
+  canonicalPath="/playbooks"
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Playbooks</span>
+      </nav>
+
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Forward Deployed Engineering <span class="text-emerald-400">Playbooks</span>
+      </h1>
+      <p class="mt-4 max-w-3xl text-lg text-zinc-300">
+        Practical notes from the field on what <strong class="text-white">Deploy Engineers</strong> do, how to ship production AI and workflow automations without bloat, and how to hire embedded engineers.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="grid gap-6">
+        {posts.map((post) => (
+          <article class="rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-emerald-500/50">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
+              <span class="text-emerald-400">{post.data.category}</span>
+              <span>·</span>
+              <time datetime={post.data.publishedDate}>{post.data.publishedDate}</time>
+              <span>·</span>
+              <span>{post.data.readingTime}</span>
+            </div>
+
+            <h2 class="mt-3 text-2xl font-bold text-white">
+              <a href={`/playbooks/${post.id}`} class="hover:text-emerald-300 transition">
+                {post.data.title}
+              </a>
+            </h2>
+
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              {post.data.description}
+            </p>
+
+            <a
+              href={`/playbooks/${post.id}`}
+              class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+            >
+              Read Playbook →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

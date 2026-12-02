@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import { siteConfig } from '../../data/siteConfig';
+import { buildServicePageSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../utils/schema';
+
+const service = siteConfig.services[1];
+
+const autoFaqs = [
+  {
+    question: 'Do you use no-code tools like n8n/Make or custom Python/TypeScript code?',
+    answer:
+      'Whichever fits your team best. As Deploy Engineers, we often build hybrid architectures: visual orchestrators like n8n where non-engineers want visibility, backed by version-controlled Python/TypeScript microservices, queues, and SQL databases where reliability, heavy data volume, or complex logic matter.',
+  },
+  {
+    question: 'Can you automate legacy systems that do not have modern APIs?',
+    answer:
+      'Yes. We routinely integrate SFTP drops, email/PDF parsers, webhook bridges, database replicas, and authenticated browser/API workflows with full retry and alerting logic.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: 'Forward Deployed Workflow & Operations Automation Engineering',
+    serviceType: 'Business Process & Workflow Automation Engineering',
+    description: service.shortDescription,
+    path: service.href,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Workflow Automation Deploy Engineers', path: service.href },
+  ]),
+  buildFAQSchema(autoFaqs),
+];
+---
+
+<BaseLayout
+  title="Workflow Automation Deploy Engineers | Eliminate Manual Ops & API Silos"
+  description="Hire Forward Deployed Automation Engineers to connect CRMs, ERPs, Slack, databases, and AI pipelines—replacing manual operations with resilient automated systems."
+  canonicalPath={service.href}
+  keywords={service.keywords}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Workflow Automation Deploy Engineers</span>
+      </nav>
+
+      <span class="mt-6 inline-block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        {service.badge}
+      </span>
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <span class="text-emerald-400">Deploy Engineers</span> for End-to-End Workflow &amp; Ops Automations
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        If your team spends hours copying data between spreadsheets, PDFs, Slack, CRM, and billing systems, you don't need another SaaS subscription—you need <strong class="text-white">Forward Deployed Engineers</strong> who map your exact process and automate it end to end.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        Automation Systems We Architect &amp; Deploy
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {service.deliverables.map((item, i) => (
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <span class="font-mono text-xs text-emerald-400">SYSTEM 0{i + 1}</span>
+            <p class="mt-2 text-base font-medium text-zinc-100">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
+        Dealing with unstructured emails, contracts, or support tickets inside your workflows? Combine our automation pipelines with <a href="/services/ai-deploy-engineers" class="font-semibold text-emerald-400 underline">Forward Deployed AI Extraction &amp; Agents</a>.
+      </div>
+    </div>
+  </section>
+
+  <FAQSection
+    title="Workflow Automation Engineering FAQ"
+    subtitle="How we make business automations observable, maintainable, and rock-solid."
+    faqs={autoFaqs}
+  />
+
+  <ContactCTA
+    heading="Have a Repetitive Workflow Eating Up Your Team's Week?"
+    subheading="Walk us through the bottleneck in 15 minutes—we'll design and deploy an automated pipeline in days."
+  />
+</BaseLayout>

@@ -1,0 +1,126 @@
+---
+import { getSiteData, type Locale } from '../i18n/utils';
+
+export interface Props {
+  lang?: Locale;
+  heading?: string;
+  subheading?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const data = getSiteData(lang);
+
+const heading =
+  Astro.props.heading ??
+  (lang === 'es'
+    ? '¿Necesitas Forward Deployed Engineers para un Proyecto de IA, Automatización o App?'
+    : 'Need Forward Deployed Engineers to Ship an AI, Automation, or App Project?');
+
+const subheading =
+  Astro.props.subheading ??
+  (lang === 'es'
+    ? 'Ya sea un side project de automatización de 2 semanas, una herramienta interna urgente o un rol de Forward Deployed Engineer por contrato—envíanos los detalles. Uno de nosotros te responderá directamente en menos de 24 horas.'
+    : 'Whether you have a 2-week automation side project, an internal tool bottleneck, or a contract Forward Deployed Engineer role—send us the messy details. You will hear back directly from one of us within 24 hours.');
+
+const mailtoSubject = encodeURIComponent(
+  lang === 'es'
+    ? 'Consulta Forward Deployed Engineers — Proyecto / Rol'
+    : 'Forward Deployed Engineer Inquiry — Project / Role'
+);
+
+const mailtoBody = encodeURIComponent(
+  lang === 'es'
+    ? `Hola Gabriel y equipo,\n\nBuscamos Forward Deployed Engineers para:\n- Modalidad (Side project sprint / Fraccional / Rol FDE por contrato):\n- Problema o flujo que queremos resolver:\n- Plazo estimado:\n\nSaludos,`
+    : `Hi Gabriel & team,\n\nWe're looking for Forward Deployed Engineers for:\n- Type (Side project sprint / Fractional / Contract FDE role):\n- Problem or bottleneck we want to solve:\n- Target timeline:\n\nBest,`
+);
+---
+
+<section id="contact" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 sm:p-12 lg:p-14">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"
+      ></div>
+
+      <div class="grid gap-10 lg:grid-cols-5 lg:items-center">
+        <div class="lg:col-span-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            {lang === 'es'
+              ? 'Disponibles para Side Hustles, Sprints y Contratos FDE'
+              : 'Open for Side Hustles, Sprints & Contract FDE Roles'}
+          </span>
+
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {heading}
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-zinc-300">
+            {subheading}
+          </p>
+
+          {lang === 'es' ? (
+            <ul class="mt-6 space-y-2 text-sm text-zinc-300">
+              <li class="flex items-center gap-2.5">
+                <span class="font-mono text-emerald-400">01</span>
+                <span>Llamada técnica de 15 minutos—sin presentaciones comerciales, directo a la arquitectura.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="font-mono text-emerald-400">02</span>
+                <span>Presupuesto cerrado por sprint o tarifa semanal/mensual como FDE.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="font-mono text-emerald-400">03</span>
+                <span>Software funcionando en tu entorno en cuestión de días.</span>
+              </li>
+            </ul>
+          ) : (
+            <ul class="mt-6 space-y-2 text-sm text-zinc-300">
+              <li class="flex items-center gap-2.5">
+                <span class="font-mono text-emerald-400">01</span>
+                <span>15-minute technical triage call—no sales deck, straight to architecture.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="font-mono text-emerald-400">02</span>
+                <span>Clear fixed-sprint quote or weekly/monthly contract FDE rate.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="font-mono text-emerald-400">03</span>
+                <span>Working software deployed in your environment within days.</span>
+              </li>
+            </ul>
+          )}
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-950/90 p-6 lg:col-span-2">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            {lang === 'es' ? 'Contacto Directo con Ingenieros' : 'Direct Engineer Dispatch'}
+          </h3>
+
+          <div class="mt-5 flex flex-col gap-3">
+            <a
+              href={`mailto:${data.contact.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+            >
+              {lang === 'es' ? 'Enviar Brief por Email →' : 'Email Project or Role Brief →'}
+            </a>
+
+            <a
+              href={data.contact.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 px-5 py-3.5 text-center text-sm font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800"
+            >
+              {lang === 'es' ? 'Agendar Llamada de 15 Min ↗' : 'Book a 15-Min Intro Call ↗'}
+            </a>
+          </div>
+
+          <div class="mt-5 border-t border-zinc-800/80 pt-4 text-xs text-zinc-400">
+            <p class="font-mono text-zinc-300">{data.contact.email}</p>
+            <p class="mt-1 text-zinc-500">{data.contact.responseSla}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

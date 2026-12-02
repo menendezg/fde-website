@@ -1,0 +1,123 @@
+---
+import { getSiteData, getAlternatePaths, type Locale } from '../i18n/utils';
+
+export interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const data = getSiteData(lang);
+const year = new Date().getFullYear();
+const prefix = lang === 'es' ? '/es' : '';
+const { enPath, esPath } = getAlternatePaths(Astro.url.pathname);
+---
+
+<footer class="border-t border-zinc-800/80 bg-[#06070a] text-zinc-400">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <a href={prefix || '/'} class="inline-flex items-center gap-2.5 text-white">
+          <span class="flex h-7 w-7 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">
+            FDE
+          </span>
+          <span class="font-bold tracking-tight">{data.legalOrTeamName}</span>
+        </a>
+        {lang === 'es' ? (
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
+            Dos <strong class="font-medium text-zinc-200">Forward Deployed Engineers</strong> senior disponibles para contratos FDE, sprints fraccionales y side projects de alto retorno donde la IA, las automatizaciones y las aplicaciones a medida resuelven problemas operativos reales.
+          </p>
+        ) : (
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
+            Two senior <strong class="font-medium text-zinc-200">Forward Deployed Engineers</strong> available for contract FDE roles, fractional sprints, and high-ROI side projects where AI, workflow automations, and custom apps solve real operational bottlenecks.
+          </p>
+        )}
+        <p class="mt-3 font-mono text-xs text-zinc-500">
+          {data.location}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-200">
+          {lang === 'es' ? 'Capacidades de Despliegue' : 'Deploy Capabilities'}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href={`${prefix}/hire-forward-deployed-engineers`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'Contratar Forward Deployed Engineers' : 'Hire Forward Deployed Engineers'}
+            </a>
+          </li>
+          <li>
+            <a href={`${prefix}/services/ai-deploy-engineers`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'IA Forward Deployed y Agentes' : 'Forward Deployed AI & Agents'}
+            </a>
+          </li>
+          <li>
+            <a href={`${prefix}/services/automation-engineers`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'Automatización de Flujos y Ops' : 'Workflow & Ops Automations'}
+            </a>
+          </li>
+          <li>
+            <a href={`${prefix}/services/custom-apps`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'Apps a Medida y Herramientas' : 'Custom Apps & Internal Tools'}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-200">
+          {lang === 'es' ? 'Recursos y Contacto Directo' : 'Resources & Direct Contact'}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href={`${prefix}/playbooks`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'Playbooks de Ingeniería FDE' : 'FDE Engineering Playbooks'}
+            </a>
+          </li>
+          <li>
+            <a href={`${prefix || '/'}#engineers`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'Conoce a los 2 Ingenieros' : 'Meet the 2 Engineers'}
+            </a>
+          </li>
+          <li>
+            <a href={`${prefix || '/'}#faq`} class="hover:text-emerald-400 transition">
+              {lang === 'es' ? 'Preguntas Frecuentes FDE' : 'Deploy Engineer FAQ'}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${data.contact.email}`} class="text-emerald-400 hover:underline">
+              {data.contact.email}
+            </a>
+          </li>
+          <li class="flex items-center gap-3 pt-1 font-mono text-xs">
+            <a href={enPath} hreflang="en" class:list={[lang === 'en' ? 'text-emerald-400 font-semibold' : 'text-zinc-500 hover:text-zinc-300']}>
+              English
+            </a>
+            <span class="text-zinc-700">·</span>
+            <a href={esPath} hreflang="es" class:list={[lang === 'es' ? 'text-emerald-400 font-semibold' : 'text-zinc-500 hover:text-zinc-300']}>
+              Español
+            </a>
+            <span class="text-zinc-700">·</span>
+            <a href="/llms.txt" class="text-zinc-500 hover:text-zinc-300">
+              /llms.txt
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-900 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center">
+      <p>
+        © {year} {data.legalOrTeamName}.{' '}
+        {lang === 'es'
+          ? 'Construido para indexación rápida y cero código innecesario.'
+          : 'Built for fast indexing & zero bloat.'}
+      </p>
+      <p class="font-mono">
+        {lang === 'es'
+          ? 'Forward Deployed Engineers · Deploy Engineers · Sprints de IA y Automatización'
+          : 'Keywords: Forward Deployed Engineers · Deploy Engineers · AI & Automation Sprints'}
+      </p>
+    </div>
+  </div>
+</footer>

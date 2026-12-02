@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import EngineerProfiles from '../components/EngineerProfiles.astro';
+import FAQSection from '../components/FAQSection.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { siteConfig } from '../data/siteConfig';
+import {
+  buildOrganizationAndServiceSchema,
+  buildFAQSchema,
+} from '../utils/schema';
+
+const jsonLd = [
+  buildOrganizationAndServiceSchema(),
+  buildFAQSchema(siteConfig.faqs),
+];
+---
+
+<BaseLayout
+  title="Forward Deployed Engineers for Hire | AI, Automations & Custom Apps"
+  description="Hire a two-person team of Senior Forward Deployed Engineers (Deploy Engineers). Available for contract FDE roles, fractional retainers, and side projects in AI agents, workflow automations, and custom apps."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <Hero />
+
+  <!-- What is a Forward Deployed Engineer & Why a 2-Person Duo -->
+  <section class="border-b border-zinc-800/80 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            The Deploy Engineer Model
+          </span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            What Forward Deployed Engineers Do Differently
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-zinc-300">
+            Traditional dev shops ask for a 40-page spec and disappear for three months. <strong class="font-semibold text-white">Forward Deployed Engineers (FDEs)</strong> sit directly inside your problem—talking to operators, inspecting broken spreadsheets and APIs, and deploying working software into production within days.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-zinc-300">
+            As two long-time mates with deep production experience across AI, backend infrastructure, and product engineering, we bring the exact <a href="/hire-forward-deployed-engineers" class="font-medium text-emerald-400 underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-300">Forward Deployed Software Engineer</a> mindset to startups, growing businesses, and technical teams.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <p class="font-mono text-xs text-emerald-400">01 · EMBED &amp; DIAGNOSE</p>
+            <h3 class="mt-2 text-lg font-bold text-white">Customer &amp; Operator Native</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              We shadow the people actually doing the manual work—sales, ops, support, finance, or enterprise end-users—to uncover the real bottleneck before writing code.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <p class="font-mono text-xs text-emerald-400">02 · MESSY INTEGRATIONS</p>
+            <h3 class="mt-2 text-lg font-bold text-white">Glue Across Any System</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Legacy ERPs, undocumented webhooks, PDF attachments, SQL databases, CRMs, and Slack—Deploy Engineers thrive where clean APIs stop existing.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <p class="font-mono text-xs text-emerald-400">03 · PRODUCTION AI</p>
+            <h3 class="mt-2 text-lg font-bold text-white">AI With Guardrails &amp; ROI</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              No brittle chat wrappers. We combine deterministic code with structured LLM pipelines, RAG, evals, and human-in-the-loop controls.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <p class="font-mono text-xs text-emerald-400">04 · ZERO HANDOFF BLOAT</p>
+            <h3 class="mt-2 text-lg font-bold text-white">2 Senior Engineers, Direct</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              You speak directly with the two engineers designing the architecture, shipping pull requests, and monitoring production telemetry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Forward Deployed Capabilities -->
+  <section id="capabilities" class="border-b border-zinc-800/80 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          Where We Deploy
+        </span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          AI, Workflow Automations &amp; Custom Apps That Solve Real Issues
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          Whether you are hiring contract Deploy Engineers to unblock enterprise customer rollouts or looking for a sharp two-person squad for a high-ROI side project, here is what we build and ship:
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {siteConfig.services.map((service) => (
+          <ServiceCard service={service} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Example Deployment Blueprints -->
+  <section class="border-b border-zinc-800/80 bg-zinc-950/50 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            Field Deployment Blueprints
+          </span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Problems Solved by Forward Deployed Engineering
+          </h2>
+        </div>
+        <a
+          href="/playbooks"
+          class="font-mono text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+        >
+          Read All Engineering Playbooks →
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {siteConfig.blueprints.map((bp) => (
+          <article class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#090b10] p-6">
+            <div>
+              <span class="font-mono text-xs text-emerald-400">{bp.category}</span>
+              <h3 class="mt-2 text-lg font-bold text-white">{bp.title}</h3>
+
+              <div class="mt-4 space-y-3 text-xs leading-relaxed">
+                <div>
+                  <span class="font-mono uppercase text-zinc-500">Bottleneck: </span>
+                  <span class="text-zinc-300">{bp.problem}</span>
+                </div>
+                <div>
+                  <span class="font-mono uppercase text-zinc-500">Deployed Fix: </span>
+                  <span class="text-zinc-300">{bp.deployedSolution}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-zinc-800/80 pt-4">
+              <p class="font-mono text-xs font-semibold text-emerald-300">
+                {bp.impact}
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                {bp.stack.map((item) => (
+                  <span class="rounded bg-zinc-900 px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagement Models: Side Projects, Fractional, Contract FDE Jobs -->
+  <section class="border-b border-zinc-800/80 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          Flexible Engagement Models
+        </span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Hire Us for Side Projects, Fractional Sprints, or Contract FDE Roles
+        </h2>
+        <p class="mt-4 text-base text-zinc-300">
+          We structure engagements around speed to production—whether you need a single workflow automated in two weeks or experienced Deploy Engineers embedded with your team.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {siteConfig.engagementModels.map((model) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-7">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                  {model.badge}
+                </span>
+                <span class="font-mono text-xs text-zinc-400">{model.timeline}</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold text-white">{model.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+                {model.description}
+              </p>
+              <ul class="mt-5 space-y-2 text-xs text-zinc-300">
+                {model.idealFor.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono text-emerald-400">→</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href="#contact"
+              class="mt-6 inline-flex items-center text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+            >
+              Check Availability →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EngineerProfiles />
+
+  <FAQSection faqs={siteConfig.faqs} />
+
+  <ContactCTA />
+</BaseLayout>

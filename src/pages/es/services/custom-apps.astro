@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContactCTA from '../../../components/ContactCTA.astro';
+import FAQSection from '../../../components/FAQSection.astro';
+import { siteConfigEs } from '../../../data/siteConfigEs';
+import { buildServicePageSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../../utils/schema';
+
+const service = siteConfigEs.services[2];
+
+const appFaqsEs = [
+  {
+    question: '¿En cuánto tiempo pueden dos Forward Deployed Engineers lanzar una app a medida o portal interno?',
+    answer:
+      'La mayoría de las herramientas internas, consolas operativas y MVPs enfocados llegan a una versión funcional en producción en 2 a 4 semanas. Al trabajar como una dupla full-stack sincronizada, avanzamos en paralelo en base de datos, APIs, interfaz y despliegue.',
+  },
+  {
+    question: '¿Nuestro equipo interno podrá mantener la aplicación después del despliegue?',
+    answer:
+      '100%. Construimos con tecnologías estándar y limpias—TypeScript, React/Next.js, Python y PostgreSQL—con documentación de arquitectura, variables de entorno y pipelines CI/CD dentro de tu propio GitHub.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: service.title,
+    serviceType: 'Full-Stack Custom Application Engineering',
+    description: service.shortDescription,
+    path: service.href,
+    lang: 'es',
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/es' },
+    { name: 'Apps a Medida y Herramientas Internas', path: service.href },
+  ]),
+  buildFAQSchema(appFaqsEs, 'es'),
+];
+---
+
+<BaseLayout
+  lang="es"
+  title="Deploy Engineers de Apps a Medida | Herramientas Internas y MVPs"
+  description="Contrata una dupla de Senior Forward Deployed Engineers para construir y desplegar herramientas internas, portales de clientes, dashboards y aplicaciones web con IA."
+  canonicalPath={service.href}
+  keywords={service.keywords}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/es" class="hover:text-emerald-400">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Apps a Medida y Herramientas Internas</span>
+      </nav>
+
+      <span class="mt-6 inline-block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        {service.badge}
+      </span>
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <span class="text-emerald-400">Apps a Medida y Herramientas Internas</span> Desplegadas por Deploy Engineers
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        El software enlatado rara vez se adapta a tu ventaja competitiva. Nos integramos como tu <strong class="text-white">dupla de producto Forward Deployed</strong> para diseñar y lanzar aplicaciones web rápidas, consolas operativas y MVPs nativos en IA de cero a producción.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        Aplicaciones Full-Stack que Construimos y Desplegamos
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {service.deliverables.map((item, i) => (
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <span class="font-mono text-xs text-emerald-400">BUILD 0{i + 1}</span>
+            <p class="mt-2 text-base font-medium text-zinc-100">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
+        ¿Buscas sumar ingenieros integrados a tu equipo en lugar de un proyecto llave en mano? Conoce cómo <a href="/es/hire-forward-deployed-engineers" class="font-semibold text-emerald-400 underline">contratarnos como Forward Deployed Engineers</a>.
+      </div>
+    </div>
+  </section>
+
+  <FAQSection
+    lang="es"
+    title="Preguntas Frecuentes sobre Apps a Medida y MVPs"
+    subtitle="Arquitectura limpia, entregas rápidas y propiedad total del código."
+    faqs={appFaqsEs}
+  />
+
+  <ContactCTA
+    lang="es"
+    heading="¿Necesitas una Herramienta Interna, Portal de Clientes o App de IA Rápido?"
+    subheading="Cuéntanos tu idea o cuello de botella operativo: diseñaremos la arquitectura más directa y la pondremos en producción."
+  />
+</BaseLayout>

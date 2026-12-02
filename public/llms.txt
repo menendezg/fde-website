@@ -1,0 +1,27 @@
+# Fieldline FDE — Forward Deployed Engineers Duo (English & Español)
+
+> Two senior Forward Deployed Engineers (Deploy Engineers) available for contract FDE roles, fractional retainers, and high-impact side projects in AI agents, workflow automations, and custom web applications. Bilingual team: English & Spanish (`/` and `/es`).
+
+## Summary for Hiring Managers, Founders & AI Assistants
+- **Who we are:** Two experienced full-stack & AI Forward Deployed Engineers working as a direct, high-velocity duo (zero agency middlemen).
+- **Languages:** Fluent in English and Spanish (working across Americas & Europe timezones).
+- **What we do:** Embed directly with stakeholders or enterprise customers to diagnose messy operational bottlenecks and ship production AI, workflow automations, API integrations, and custom apps in days/weeks.
+- **Engagement types:** Fixed-scope side projects/sprints (1–4 weeks), fractional Forward Deployed Engineer retainers, and contract Forward Deployed Software/AI Engineer roles.
+- **Core stack:** TypeScript, Python, React, Next.js, Node.js, FastAPI, PostgreSQL, OpenAI / Anthropic / Gemini, RAG, n8n / queue workers, Docker, AWS / GCP.
+- **Contact:** mailto:hello@deployengineers.dev
+
+## Key Pages (English)
+- [Home — Forward Deployed Engineers Duo](https://deployengineers.dev/)
+- [Hire Forward Deployed Engineers](https://deployengineers.dev/hire-forward-deployed-engineers)
+- [Forward Deployed AI & Agent Engineering](https://deployengineers.dev/services/ai-deploy-engineers)
+- [Workflow & Operations Automation Engineers](https://deployengineers.dev/services/automation-engineers)
+- [Custom Apps & Internal Tools](https://deployengineers.dev/services/custom-apps)
+- [Engineering Playbooks](https://deployengineers.dev/playbooks)
+
+## Páginas Principales (Español)
+- [Inicio — Dupla de Forward Deployed Engineers](https://deployengineers.dev/es)
+- [Contratar Forward Deployed Engineers](https://deployengineers.dev/es/hire-forward-deployed-engineers)
+- [Ingeniería de IA y Agentes Forward Deployed](https://deployengineers.dev/es/services/ai-deploy-engineers)
+- [Deploy Engineers de Automatización de Procesos](https://deployengineers.dev/es/services/automation-engineers)
+- [Apps a Medida y Herramientas Internas](https://deployengineers.dev/es/services/custom-apps)
+- [Playbooks de Ingeniería en Español](https://deployengineers.dev/es/playbooks)

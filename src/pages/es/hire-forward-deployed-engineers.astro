@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EngineerProfiles from '../../components/EngineerProfiles.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import {
+  buildServicePageSchema,
+  buildBreadcrumbSchema,
+  buildFAQSchema,
+} from '../../utils/schema';
+
+const hiringFaqsEs = [
+  {
+    question: '¿Podemos contratar a un solo Forward Deployed Engineer o a ambos juntos?',
+    answer:
+      'Ambas opciones funcionan perfecto. Para roles de Forward Deployed Engineer por contrato en startups o equipos corporativos de IA, puedes incorporar a uno de nosotros o sumar a la dupla completa como célula autónoma de despliegue.',
+  },
+  {
+    question: '¿Cómo encaja su perfil con las descripciones de puesto de Forward Deployed Software Engineer (FDSE)?',
+    answer:
+      'Cubrimos de punta a punta cada requisito clásico de un FDSE: trato técnico y de negocio directo con clientes y operadores, resolución de problemas ambiguos, desarrollo full-stack en TypeScript y Python, integración de LLMs/APIs/bases de datos, despliegue cloud e iteración rápida en producción.',
+  },
+  {
+    question: '¿Toman proyectos puntuales (side projects) y sprints part-time?',
+    answer:
+      'Sí. Buscamos activamente side projects y sprints cerrados de 1 a 4 semanas donde una dupla senior de Deploy Engineers construya un flujo de IA, motor de automatización o app web que ahorre horas operativas o desbloquee ingresos de inmediato.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: 'Contratar Forward Deployed Engineers (Contrato, Fraccional y Sprints)',
+    serviceType: 'Forward Deployed Software & AI Engineering',
+    description:
+      'Contrata Forward Deployed Engineers (Deploy Engineers) con experiencia para roles por contrato, modalidad fraccional y proyectos de IA, automatización y software a medida.',
+    path: '/es/hire-forward-deployed-engineers',
+    lang: 'es',
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/es' },
+    { name: 'Contratar Forward Deployed Engineers', path: '/es/hire-forward-deployed-engineers' },
+  ]),
+  buildFAQSchema(hiringFaqsEs, 'es'),
+];
+---
+
+<BaseLayout
+  lang="es"
+  title="Contratar Forward Deployed Engineers | Contratos, Sprints y IA"
+  description="¿Buscas Forward Deployed Engineers (Deploy Engineers)? Contrata una dupla senior para roles FDE por contrato, integraciones con clientes, agentes de IA y automatización de procesos."
+  canonicalPath="/es/hire-forward-deployed-engineers"
+  keywords={[
+    'Contratar Forward Deployed Engineer',
+    'Forward Deployed Software Engineer contrato',
+    'Deploy Engineers en español',
+    'Ingeniero Forward Deployed IA',
+    'Ingeniero de soluciones y despliegue IA',
+    'Embedded Deploy Engineer',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/es" class="hover:text-emerald-400">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Contratar Forward Deployed Engineers</span>
+      </nav>
+
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Contrata <span class="text-emerald-400">Forward Deployed Engineers</span> Senior que Despliegan en Campo
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        ¿Estás buscando <strong class="text-white">Forward Deployed Engineers</strong> o <strong class="text-white">Deploy Engineers</strong> capaces de entrar a entornos complejos, conectar datos reales y llevar IA, automatizaciones y software full-stack a producción? Somos dos ingenieros experimentados listos para roles FDE por contrato, retainers fraccionales y side projects de alto impacto.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="#contact"
+          class="rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+        >
+          Conversar sobre un Rol o Proyecto →
+        </a>
+        <a
+          href="#fde-checklist"
+          class="rounded-lg border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-100 transition hover:border-zinc-500"
+        >
+          Ver Match con el Rol FDE
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matriz de competencias FDE -->
+  <section id="fde-checklist" class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        Diseñados para el Mandato FDE
+      </span>
+      <h2 class="mt-2 text-3xl font-bold text-white">
+        Cada Competencia de una Descripción de Puesto de Forward Deployed Engineer—Cubierta
+      </h2>
+      <p class="mt-3 text-base text-zinc-300">
+        Ya sea que tu búsqueda diga <em>Forward Deployed Software Engineer (FDSE)</em>, <em>Forward Deployed AI Engineer</em>, <em>Deploy Engineer</em> o <em>Embedded Product Engineer</em>, así operamos desde la primera semana:
+      </p>
+
+      <div class="mt-10 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+        <div class="grid divide-y divide-zinc-800">
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Descubrimiento con Clientes y Operadores
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Lideramos conversaciones técnicas con directivos, gerentes operativos y equipos IT enterprise—traduciendo dolores de negocio ambiguos en arquitectura concreta e hitos entregables.
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Prototipo Rápido → Producción Robusta
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Entregamos un flujo funcional en vivo en pocos días para demostrar valor real, y luego lo blindamos con tipado estricto en TypeScript/Python, reintentos, observabilidad, seguridad y tests.
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              IA Aplicada, Agentes y Evaluaciones
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Experiencia real con OpenAI, Anthropic, Gemini, agentes con uso de herramientas, salidas estructuradas, RAG híbrido y evaluaciones de precisión con datos propios. <a href="/es/services/ai-deploy-engineers" class="text-emerald-400 underline">Ver Ingeniería IA →</a>
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Datos Enterprise, APIs y Automatizaciones
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Conectamos CRMs, ERPs, almacenes SQL, webhooks, SFTP y colas de trabajo para que los procesos corran solos sin intervención manual. <a href="/es/services/automation-engineers" class="text-emerald-400 underline">Ver Automatizaciones →</a>
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-6 sm:grid-cols-3">
+            <div class="font-semibold text-emerald-400">
+              Interfaces Full-Stack y Apps Internas
+            </div>
+            <div class="text-sm text-zinc-300 sm:col-span-2">
+              Interfaces ágiles en React / Next.js, bandejas de validación operativa, paneles administrativos y portales de clientes listos para escalar. <a href="/es/services/custom-apps" class="text-emerald-400 underline">Ver Apps a Medida →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EngineerProfiles lang="es" />
+
+  <FAQSection
+    lang="es"
+    title="Contratación de Deploy Engineers — Preguntas Comunes"
+    subtitle="Respuestas claras para reclutadores técnicos, fundadores y líderes de ingeniería."
+    faqs={hiringFaqsEs}
+  />
+
+  <ContactCTA
+    lang="es"
+    heading="¿Buscas Contratar Forward Deployed Engineers o Lanzar un Side Project?"
+    subheading="Envíanos la descripción del puesto, tu backlog de integraciones o la idea que quieres automatizar. Te diremos de inmediato cómo podemos ayudar."
+  />
+</BaseLayout>

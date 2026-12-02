@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContactCTA from '../../../components/ContactCTA.astro';
+import FAQSection from '../../../components/FAQSection.astro';
+import { siteConfigEs } from '../../../data/siteConfigEs';
+import { buildServicePageSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../../utils/schema';
+
+const service = siteConfigEs.services[0];
+
+const aiFaqsEs = [
+  {
+    question: '¿Qué construye realmente un Forward Deployed AI Engineer?',
+    answer:
+      'A diferencia de un investigador entrenando modelos base, un Forward Deployed AI Engineer se integra en los flujos reales de tu empresa para conectar LLMs, búsqueda RAG, extractores documentales y agentes a tus bases de datos, Slack, CRM y sistemas internos, con guardrails y métricas de calidad.',
+  },
+  {
+    question: '¿Cómo evitan las alucinaciones en flujos de IA en producción?',
+    answer:
+      'Aplicamos esquemas JSON estrictos, citas obligatorias sobre fuentes reales, validaciones determinísticas en código, umbrales de confianza y bandejas de revisión humana para casos dudosos.',
+  },
+];
+
+const jsonLd = [
+  buildServicePageSchema({
+    name: service.title,
+    serviceType: 'Forward Deployed AI Engineering',
+    description: service.shortDescription,
+    path: service.href,
+    lang: 'es',
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/es' },
+    { name: 'Forward Deployed AI Engineers', path: service.href },
+  ]),
+  buildFAQSchema(aiFaqsEs, 'es'),
+];
+---
+
+<BaseLayout
+  lang="es"
+  title="Forward Deployed AI Engineers | Agentes IA, RAG y Flujos LLM"
+  description="Contrata Forward Deployed AI Engineers senior para diseñar y desplegar pipelines LLM confiables, búsqueda RAG, extracción documental y agentes de IA en producción."
+  canonicalPath={service.href}
+  keywords={service.keywords}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-zinc-800/80 bg-grid-pattern py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-zinc-400">
+        <a href="/es" class="hover:text-emerald-400">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-zinc-200">Forward Deployed AI Engineers</span>
+      </nav>
+
+      <span class="mt-6 inline-block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        {service.badge}
+      </span>
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <span class="text-emerald-400">Forward Deployed AI Engineers</span> para Agentes y Apps LLM en Producción
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
+        La mayoría de los prototipos de IA mueren en una demo porque nadie los conecta a los datos desordenados, permisos y casos borde del negocio. Como <strong class="text-white">Forward Deployed AI Engineers</strong>, transformamos cuellos de botella operativos en sistemas de IA medibles y confiables.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        Qué Desplegamos como AI Deploy Engineers
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {service.deliverables.map((item, i) => (
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+            <span class="font-mono text-xs text-emerald-400">ENTREGABLE 0{i + 1}</span>
+            <p class="mt-2 text-base font-medium text-zinc-100">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
+        ¿Necesitas orquestación entre sistemas o una interfaz web alrededor de tu pipeline de IA? Combínalo con nuestra <a href="/es/services/automation-engineers" class="font-semibold text-emerald-400 underline">Ingeniería de Automatizaciones</a> y <a href="/es/services/custom-apps" class="font-semibold text-emerald-400 underline">Apps a Medida</a>.
+      </div>
+    </div>
+  </section>
+
+  <FAQSection
+    lang="es"
+    title="Preguntas Frecuentes sobre Ingeniería de IA Forward Deployed"
+    subtitle="Cómo diseñamos, evaluamos y desplegamos sistemas de IA listos para usuarios reales."
+    faqs={aiFaqsEs}
+  />
+
+  <ContactCTA
+    lang="es"
+    heading="¿Listo para Llevar IA a Producción con Dos FDEs Senior?"
+    subheading="Cuéntanos el proceso manual, problema de datos no estructurados o funcionalidad de IA que quieres desplegar."
+  />
+</BaseLayout>
