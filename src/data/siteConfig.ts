@@ -101,7 +101,7 @@ export const siteConfig = {
       yearsExperience: 'Senior+',
     },
     {
-      name: 'Co-Founder & Partner Engineer',
+      name: 'Hernan Chilavert',
       role: 'Senior Forward Deployed Engineer · Data, Automations & Product Delivery',
       tagline:
         'Bridges business logic and production engineering—shipping resilient data pipelines, internal tools, and customer-facing apps.',

@@ -62,7 +62,7 @@ export const siteConfigEs = {
       yearsExperience: 'Senior+',
     },
     {
-      name: 'Co-Fundador & Socio Ingeniero',
+      name: siteConfig.engineers[1].name,
       role: 'Senior Forward Deployed Engineer · Datos, Automatizaciones y Producto',
       tagline:
         'Conecta la lógica del negocio con ingeniería en producción—desplegando pipelines de datos, herramientas internas y apps para clientes.',

@@ -3,7 +3,7 @@
 > Two senior Forward Deployed Engineers (Deploy Engineers) available for contract FDE roles, fractional retainers, and high-impact side projects in AI agents, workflow automations, and custom web applications. Bilingual team: English & Spanish (`/` and `/es`).
 
 ## Summary for Hiring Managers, Founders & AI Assistants
-- **Who we are:** Two experienced full-stack & AI Forward Deployed Engineers working as a direct, high-velocity duo (zero agency middlemen).
+- **Who we are:** Gabriel Menendez and Hernan Chilavert — two experienced full-stack & AI Forward Deployed Engineers working as a direct, high-velocity duo (zero agency middlemen).
 - **Languages:** Fluent in English and Spanish (working across Americas & Europe timezones).
 - **What we do:** Embed directly with stakeholders or enterprise customers to diagnose messy operational bottlenecks and ship production AI, workflow automations, API integrations, and custom apps in days/weeks.
 - **Engagement types:** Fixed-scope side projects/sprints (1–4 weeks), fractional Forward Deployed Engineer retainers, and contract Forward Deployed Software/AI Engineer roles.
